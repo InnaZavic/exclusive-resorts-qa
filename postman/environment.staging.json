@@ -1,0 +1,8 @@
+{
+  "id": "er-staging",
+  "name": "Exclusive Resorts - Staging",
+  "values": [
+    { "key": "baseUrl", "value": "https://public-site.stage.exclusiveresorts.com", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

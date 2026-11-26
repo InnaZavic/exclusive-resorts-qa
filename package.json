@@ -1,0 +1,23 @@
+{
+  "name": "exclusive-resorts-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA take-home: UI (Playwright) + API (Postman/Newman) suite for the Exclusive Resorts membership-inquiry form",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:negative": "playwright test --grep @negative",
+    "test:security": "playwright test --grep @security",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "api": "newman run postman/collection.json -e postman/environment.staging.json",
+    "api:prod": "newman run postman/collection.json -e postman/environment.production.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "newman": "^6.2.1"
+  }
+}

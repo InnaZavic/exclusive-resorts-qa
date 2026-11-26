@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "Exclusive Resorts - Inquiry Email Validation API",
+    "description": "API checks for the inquiry form endpoint POST /validate-email/. From an API client (Postman/Newman) the endpoint answers 403 Forbidden instead of JSON, so each request verifies that status. The real email behaviour and the bugs (BUG-01, BUG-03) are shown from the browser in the bug report. The lead endpoint /submit-form/ is not called here, so no real leads are created. Switch staging/production with the baseUrl variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "validEmail", "value": "qa.candidate+test@gmail.com" },
+    { "key": "sqliEmail", "value": "a@b.com'; DROP TABLE leads;--" }
+  ],
+  "item": [
+    {
+      "name": "API-01 POST valid email",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('API returns 403 for a non-browser client', () => {",
+          "  pm.expect(pm.response.code).to.eql(403);",
+          "});"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{validEmail}}\"\n}" },
+        "url": { "raw": "{{baseUrl}}/validate-email/", "host": ["{{baseUrl}}"], "path": ["validate-email", ""] }
+      }
+    },
+    {
+      "name": "API-02 POST SQL-injection in email",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('injection request returns 403, no DB error in the body', () => {",
+          "  pm.expect(pm.response.code).to.eql(403);",
+          "  pm.expect(pm.response.text().toLowerCase()).to.not.match(/sqlstate|syntax error near|ora-\\d|mysql_/);",
+          "});"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{sqliEmail}}\"\n}" },
+        "url": { "raw": "{{baseUrl}}/validate-email/", "host": ["{{baseUrl}}"], "path": ["validate-email", ""] }
+      }
+    },
+    {
+      "name": "API-03 GET on endpoint",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('GET returns 403, not 405 Method Not Allowed', () => {",
+          "  pm.expect(pm.response.code).to.eql(403);",
+          "  pm.expect(pm.response.code).to.not.eql(405);",
+          "});"
+        ] } }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/validate-email/", "host": ["{{baseUrl}}"], "path": ["validate-email", ""] }
+      }
+    }
+  ]
+}

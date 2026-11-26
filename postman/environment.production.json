@@ -1,0 +1,8 @@
+{
+  "id": "er-production",
+  "name": "Exclusive Resorts - Production",
+  "values": [
+    { "key": "baseUrl", "value": "https://www.exclusiveresorts.com", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}
